@@ -1,0 +1,40 @@
+{
+  "tariff_periods": [
+    {
+      "name": "peak",
+      "start_hour": 17,
+      "end_hour": 19,
+      "sensor": "sensor.energy_grid_import_peak"
+    },
+    {
+      "name": "night",
+      "start_hour": 23,
+      "end_hour": 8,
+      "sensor": "sensor.energy_grid_import_night"
+    },
+    {
+      "name": "offpeak",
+      "start_hour": 8,
+      "end_hour": 17,
+      "sensor": "sensor.energy_grid_import_offpeak"
+    },
+    {
+      "name": "offpeak",
+      "start_hour": 19,
+      "end_hour": 23,
+      "sensor": "sensor.energy_grid_import_offpeak"
+    }
+  ],
+  "export_sensor": "sensor.emporia_mainstogrid_1d",
+  "date_filter": {
+    "enabled": false,
+    "date_range": {
+      "start_date": "18/06/2024",
+      "end_date": "19/06/2024"
+    },
+    "hour_range": {
+      "start": 0,
+      "end": 23
+    }
+  }
+}
