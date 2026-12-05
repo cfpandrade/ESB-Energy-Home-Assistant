@@ -122,7 +122,7 @@ def import_with_proper_hours(db_path, consumption_csv, solar_csv):
     metadata_ids = {}
     base_sums = {}
     
-    for tariff in sensors:
+    for tariff, sensor_id in sensors.items():
         metadata_id = get_metadata_id(sensor_id)
         metadata_ids[tariff] = metadata_id
         base_sums[tariff] = get_base_sum(metadata_id, cons_start)
