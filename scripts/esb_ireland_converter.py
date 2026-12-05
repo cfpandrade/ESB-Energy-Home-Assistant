@@ -10,7 +10,6 @@ Author: Adapted for ESB Networks Ireland HDF format
 """
 
 import pandas as pd
-import numpy as np
 from datetime import datetime
 import os
 import sys
@@ -184,7 +183,7 @@ class ESBIrelandConverter:
         
         # Data quality
         zero_values = len(self.data[self.data['Read Value'] == 0])
-        print(f"\nData Quality:")
+        print("\nData Quality:")
         print(f"  - Zero values: {zero_values:,} ({zero_values/total_records*100:.1f}%)")
         
         # Temporal analysis

@@ -7,6 +7,7 @@ Automates the complete process from ESB HDF file to HA database import
 import os
 import sys
 import subprocess
+import shlex
 import shutil
 from pathlib import Path
 
@@ -14,7 +15,7 @@ def run_command(cmd, description):
     """Run a command and handle errors"""
     print(f"🔄 {description}...")
     try:
-        result = subprocess.run(cmd, shell=True, check=True, capture_output=True, text=True)
+        result = subprocess.run(shlex.split(cmd), check=True, capture_output=True, text=True)
         if result.stdout:
             print(f"   {result.stdout.strip()}")
         return True
@@ -112,7 +113,7 @@ def main():
     
     # Run interactive import (no capture_output for interactive prompts)
     try:
-        result = subprocess.run(cmd, shell=True, check=True)
+        subprocess.run(shlex.split(cmd), check=True)
         print("✅ Import completed successfully")
     except subprocess.CalledProcessError as e:
         print(f"❌ Import failed: {e}")

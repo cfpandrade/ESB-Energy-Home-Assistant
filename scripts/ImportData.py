@@ -14,14 +14,14 @@ import sqlite3
 import csv
 import os
 import glob
+import importlib
 import sys
 from pathlib import Path
 from datetime import datetime
 
 # Import mysql.connector only if needed
-mysql = None
 try:
-    import mysql.connector as mysql
+    mysql = importlib.import_module("mysql.connector")
 except ImportError:
     mysql = None
 
@@ -149,7 +149,7 @@ class EnergyDataImporter:
                 # Check if this is ESB HDF format (5 columns with header)
                 first_row = next(csv_reader, None)
                 if first_row and len(first_row) == 5 and 'MPRN' in first_row:
-                    print(f"   📊 Detected ESB HDF format, converting to CSV files...")
+                    print("   📊 Detected ESB HDF format, converting to CSV files...")
                     return self.process_esb_hdf_file(csv_file)
                 
                 # Reset file pointer for standard 2-column CSV processing
@@ -224,7 +224,7 @@ class EnergyDataImporter:
             
             with open(hdf_file, 'r', encoding='utf-8') as file:
                 csv_reader = csv.reader(file)
-                header = next(csv_reader)  # Skip header
+                next(csv_reader)  # Skip header
                 
                 for row in csv_reader:
                     if len(row) != 5:

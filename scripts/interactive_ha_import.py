@@ -80,7 +80,7 @@ class InteractiveHAImporter:
                         hr = self.date_filter['hour_range']
                         print(f"  Hour range: {hr['start']:02d}:00 to {hr['end']:02d}:00")
                 else:
-                    print(f"  Date filter: disabled (import all data)")
+                    print("  Date filter: disabled (import all data)")
             
             while True:
                 use_existing = input("\nUse existing configuration? (y/n): ").lower().strip()
@@ -111,7 +111,7 @@ class InteractiveHAImporter:
             
             # Get period name
             while True:
-                name = input(f"Period name (e.g., 'peak', 'night', 'standard'): ").strip()
+                name = input("Period name (e.g., 'peak', 'night', 'standard'): ").strip()
                 if name:
                     break
                 print("Please enter a period name")
@@ -119,7 +119,7 @@ class InteractiveHAImporter:
             # Get start hour
             while True:
                 try:
-                    start_hour = int(input(f"Start hour (0-23): "))
+                    start_hour = int(input("Start hour (0-23): "))
                     if 0 <= start_hour <= 23:
                         break
                     else:
@@ -130,7 +130,7 @@ class InteractiveHAImporter:
             # Get end hour
             while True:
                 try:
-                    end_hour = int(input(f"End hour (0-23): "))
+                    end_hour = int(input("End hour (0-23): "))
                     if 0 <= end_hour <= 23:
                         break
                     else:
@@ -140,7 +140,7 @@ class InteractiveHAImporter:
             
             # Get sensor name
             while True:
-                sensor = input(f"Home Assistant sensor name (e.g., sensor.energy_grid_import_peak): ").strip()
+                sensor = input("Home Assistant sensor name (e.g., sensor.energy_grid_import_peak): ").strip()
                 if sensor:
                     # Validate sensor format
                     if not sensor.startswith('sensor.'):
@@ -156,7 +156,7 @@ class InteractiveHAImporter:
             })
         
         # Configure export sensor
-        print(f"\n🔌 GRID EXPORT CONFIGURATION")
+        print("\n🔌 GRID EXPORT CONFIGURATION")
         print("-" * 30)
         export_sensor = input("Grid export sensor name (leave empty if none): ").strip()
         if export_sensor:
@@ -170,7 +170,7 @@ class InteractiveHAImporter:
         self.configure_date_filter()
         
         # Show summary
-        print(f"\n📋 CONFIGURATION SUMMARY")
+        print("\n📋 CONFIGURATION SUMMARY")
         print("=" * 30)
         for period in self.tariff_config:
             time_range = f"{period['start_hour']:02d}:00-{period['end_hour']:02d}:00"
@@ -180,20 +180,20 @@ class InteractiveHAImporter:
         
         # Show filter summary
         if self.date_filter and self.date_filter['enabled']:
-            print(f"\n📅 FILTERS:")
+            print("\n📅 FILTERS:")
             if self.date_filter.get('date_range'):
                 dr = self.date_filter['date_range']
                 print(f"  Date range: {dr['start_date']} to {dr['end_date']}")
             else:
-                print(f"  Date range: All available dates")
+                print("  Date range: All available dates")
             
             if self.date_filter.get('hour_range'):
                 hr = self.date_filter['hour_range']
                 print(f"  Hour range: {hr['start']:02d}:00 to {hr['end']:02d}:00")
             else:
-                print(f"  Hour range: All hours (00:00-23:59)")
+                print("  Hour range: All hours (00:00-23:59)")
         else:
-            print(f"\n📅 FILTERS: None (importing all data)")
+            print("\n📅 FILTERS: None (importing all data)")
         
         # Confirm configuration
         while True:
@@ -209,7 +209,7 @@ class InteractiveHAImporter:
     
     def configure_date_filter(self):
         """Configure date and time range filtering"""
-        print(f"\n📅 DATE & TIME FILTERING")
+        print("\n📅 DATE & TIME FILTERING")
         print("-" * 30)
         print("You can filter the data to import only specific date ranges and hours.")
         
@@ -316,16 +316,16 @@ class InteractiveHAImporter:
         }
         
         # Show summary
-        print(f"\n📋 FILTER SUMMARY:")
+        print("\n📋 FILTER SUMMARY:")
         if date_range:
             print(f"  Date range: {date_range['start_date']} to {date_range['end_date']}")
         else:
-            print(f"  Date range: All available dates")
+            print("  Date range: All available dates")
         
         if hour_range:
             print(f"  Hour range: {hour_range['start']:02d}:00 to {hour_range['end']:02d}:00")
         else:
-            print(f"  Hour range: All hours (00:00-23:59)")
+            print("  Hour range: All hours (00:00-23:59)")
     
     def should_include_timestamp(self, timestamp):
         """Check if timestamp should be included based on filters"""
@@ -472,7 +472,7 @@ class InteractiveHAImporter:
         metadata_ids = {}
         base_sums = {}
         
-        for tariff_name, sensor_id in sensor_mapping.items():
+        for tariff_name in sensor_mapping:
             metadata_id = self.get_metadata_id(sensor_id)
             metadata_ids[tariff_name] = metadata_id
             base_sums[tariff_name] = self.get_base_sum(metadata_id, cons_start)
@@ -505,7 +505,7 @@ class InteractiveHAImporter:
         if all_hours:
             print(f"  Processing {len(all_hours)} hours from {datetime.fromtimestamp(min(all_hours))} to {datetime.fromtimestamp(max(all_hours))}")
             if self.date_filter and self.date_filter['enabled']:
-                print(f"  📅 Applied date/time filters")
+                print("  📅 Applied date/time filters")
         else:
             print("  ⚠️ No data to process after applying filters")
         
@@ -517,7 +517,7 @@ class InteractiveHAImporter:
             hour_dt = datetime.fromtimestamp(hour_ts, tz=timezone.utc)
             start_time = hour_dt.strftime('%Y-%m-%d %H:%M:%S+00:00')
             
-            for tariff_name, sensor_id in sensor_mapping.items():
+            for tariff_name in sensor_mapping:
                 metadata_id = metadata_ids[tariff_name]
                 
                 # Add this hour's consumption to running sum
