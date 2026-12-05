@@ -18,8 +18,11 @@ import importlib
 import sys
 from pathlib import Path
 from datetime import datetime
+from types import ModuleType
+from typing import Optional
 
 # Import mysql.connector only if needed
+mysql: Optional[ModuleType]
 try:
     mysql = importlib.import_module("mysql.connector")
 except ImportError:

@@ -472,7 +472,7 @@ class InteractiveHAImporter:
         metadata_ids = {}
         base_sums = {}
         
-        for tariff_name in sensor_mapping:
+        for tariff_name, sensor_id in sensor_mapping.items():
             metadata_id = self.get_metadata_id(sensor_id)
             metadata_ids[tariff_name] = metadata_id
             base_sums[tariff_name] = self.get_base_sum(metadata_id, cons_start)
